@@ -252,6 +252,79 @@
             line-height: 1.6;
         }
 
+        .done-box {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(124, 106, 92, 0.06);
+        }
+
+        .done-box.show {
+            display: block;
+        }
+
+        .done-badge {
+            display: inline-block;
+            background-color: var(--accent-bg);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .done-box h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .done-box p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .done-steps {
+            text-align: right;
+            background-color: var(--accent-bg);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .done-steps li {
+            margin-bottom: 6px;
+            margin-right: 16px;
+        }
+
+        .done-steps li:last-child {
+            margin-bottom: 0;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--accent-bg);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background-color: #ece4da;
+        }
+
         .toast {
             position: fixed;
             bottom: 24px;
@@ -292,29 +365,42 @@
         <p>أضيفي مواعيد اختباراتكِ هنا، ودعي رسائلنا ترافقكِ قبل كل اختبار بـ 10 دقائق 🤍</p>
     </header>
 
-    <div class="grad-box">
-        <span class="grad-title">هل أنتِ خريجة هذا الترم؟</span>
-        <div class="grad-options">
-            <label class="grad-option">
-                <input type="radio" name="gradStatus" value="no" checked>
-                <span>لا، أكمّل دراستي</span>
-            </label>
-            <label class="grad-option">
-                <input type="radio" name="gradStatus" value="yes">
-                <span>نعم، خريجة هذا الترم 🎓</span>
-            </label>
+    <div id="form-section">
+        <div class="grad-box">
+            <span class="grad-title">هل أنتِ خريجة هذا الترم؟</span>
+            <div class="grad-options">
+                <label class="grad-option">
+                    <input type="radio" name="gradStatus" value="no" checked>
+                    <span>لا، أكمّل دراستي</span>
+                </label>
+                <label class="grad-option">
+                    <input type="radio" name="gradStatus" value="yes">
+                    <span>نعم، خريجة هذا الترم 🎓</span>
+                </label>
+            </div>
         </div>
+
+        <div id="exams-list"></div>
+
+        <button type="button" class="add-btn" onclick="addExamCard()">+ إضافة موعد اختبار آخر</button>
+
+        <button type="button" class="save-btn" onclick="generateICS()">احفظي جدولكِ واستقبلي رسائلنا في وقتها 🤍</button>
+
+        <p class="helper-note">
+            خطوة أخيرة: بعد حفظ الجدول، اختاري «إضافة الكل» إلى تقويمكِ لتصلكِ رسائلنا في وقتها قبل كل اختبار 🤍
+        </p>
     </div>
 
-    <div id="exams-list"></div>
-
-    <button type="button" class="add-btn" onclick="addExamCard()">+ إضافة موعد اختبار آخر</button>
-
-    <button type="button" class="save-btn" onclick="generateICS()">احفظي جدولكِ واستقبلي رسائلنا في وقتها 🤍</button>
-
-    <p class="helper-note">
-        خطوة أخيرة: بعد حفظ الجدول، اختاري «إضافة الكل» إلى تقويمكِ لتصلكِ رسائلنا في وقتها قبل كل اختبار 🤍
-    </p>
+    <div id="done-section" class="done-box">
+        <span class="done-badge">تم تجهيز الجدول ✓</span>
+        <h2>تم تجهيز جدولكِ بنجاح 🤍</h2>
+        <p id="done-summary">تم إنشاء ملف جدولكِ مع رسالة الختام.</p>
+        <ul class="done-steps">
+            <li>تأكدي من تفعيل إشعارات تطبيق التقويم على جهازكِ.</li>
+            <li>ستصلكِ الرسائل في وقتها بإذن الله، وبالتوفيق في اختباراتكِ 🤍</li>
+        </ul>
+        <button type="button" class="secondary-btn" onclick="editSchedule()">تعديل الموعد أو إضافة جدول جديد</button>
+    </div>
 
     <footer>
         مشاركة الطالبه: رنده مطلق العتيبي
@@ -342,7 +428,7 @@
             "خطوة تلو الأخرى وتقتربين من خط النهاية.. استعيني بالله ولا تعجزي، فلكل مجتهد نصيب وأنتِ تستحقين الأجمل 🤍"
         ],
         beforeLast: [
-            "لم يتبقَّ إلا القليل.. ها أنتِ تقفين على أعتاب النهاية، استجمعي ما تبقى من طاقتكِ واختميها بقوة كما بدأتِها 🤍",
+            "لم يتبقَّ إلا القليل.. ها أنتِ تقفين على أعتاب النهاية، استجمعي ما تبقى من طاقتكِ واختميها بقوة كما بدأتِها 🤍",
             "خطوة واحدة تفصلكِ عن آخر اختبار.. هانت يا بطلة، ما مضى هو الأصعب وما بقي سيمر بسلام وتوفيق بإذن الله 🤍",
             "اقترب موعد الراحة والحصاد.. اجعلي هذا الاختبار دفعة معنوية جميلة تسبق ختام رحلتكِ، بالتوفيق يا رب 🤍"
         ],
@@ -470,6 +556,34 @@
         }).catch(() => {});
     }
 
+    function triggerICSDownload(icsContent) {
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "جدول_اختباراتي_ورسائلنا.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    function showDoneScreen(count) {
+        document.getElementById('form-section').style.display = 'none';
+        const doneBox = document.getElementById('done-section');
+        document.getElementById('done-summary').textContent =
+            `تم إنشاء ملف جدولكِ لعدد (${count}) من الاختبارات مع رسالة الختام.`;
+        doneBox.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function editSchedule() {
+        document.getElementById('done-section').classList.remove('show');
+        document.getElementById('form-section').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function generateICS() {
         const cards = document.querySelectorAll('.exam-card');
         const isGrad = document.querySelector('input[name="gradStatus"]:checked').value === 'yes';
@@ -541,6 +655,7 @@
         const chosenAfterLast = pickAfterLastMessage(isGrad);
         const afterLastBody = chosenAfterLast + SIGNATURE;
         const afterLastSummary = chosenAfterLast;
+
         icsLines.push(
             "BEGIN:VEVENT",
             `UID:after-last-${Date.now()}@randa-companion`,
@@ -560,17 +675,8 @@
         icsLines.push("END:VCALENDAR");
 
         const icsContent = icsLines.join("\r\n");
-        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "جدول_اختباراتي_ورسائلنا.ics";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
+        triggerICSDownload(icsContent);
+        showDoneScreen(exams.length);
         showToast("تم تجهيز الجدول! اختاري «إضافة الكل» إلى تقويمكِ 🤍");
     }
 
