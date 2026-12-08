@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استقبلي رسائلنا.. كصوتٍ يقف بجانبكِ 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --card-bg: #ffffff;
+            --primary-color: #7c6a5c;
+            --primary-hover: #645448;
+            --accent-bg: #f4efe9;
+            --text-main: #3d352e;
+            --text-muted: #7a7067;
+            --border-color: #e6dfd7;
+            --danger-color: #c96a6a;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .grad-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(124, 106, 92, 0.04);
+        }
+
+        .grad-title {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .grad-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grad-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .grad-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .grad-option span {
+            display: block;
+            text-align: center;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #fcfbfa;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .grad-option input:checked + span {
+            background-color: var(--accent-bg);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .exam-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(124, 106, 92, 0.04);
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .exam-badge {
+            background-color: var(--accent-bg);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .remove-btn:hover {
+            background-color: #fdf2f2;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label.field-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #fcfbfa;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            background-color: #ffffff;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 13px;
+            background-color: transparent;
+            border: 1.5px dashed var(--primary-color);
+            color: var(--primary-color);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.2s;
+        }
+
+        .add-btn:hover {
+            background-color: var(--accent-bg);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(124, 106, 92, 0.2);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .save-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .save-btn:active {
+            transform: scale(0.99);
+        }
+
+        .helper-note {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 14px;
+            background-color: var(--accent-bg);
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-main);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            margin-top: 36px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>استقبلي رسائلنا.. كصوتٍ يقف بجانبكِ 🤍</h1>
+        <p>أضيفي مواعيد اختباراتكِ هنا، ودعي رسائلنا ترافقكِ قبل كل اختبار بـ 10 دقائق 🤍</p>
+    </header>
+
+    <div class="grad-box">
+        <span class="grad-title">هل أنتِ خريجة هذا الترم؟</span>
+        <div class="grad-options">
+            <label class="grad-option">
+                <input type="radio" name="gradStatus" value="no" checked>
+                <span>لا، أكمّل دراستي</span>
+            </label>
+            <label class="grad-option">
+                <input type="radio" name="gradStatus" value="yes">
+                <span>نعم، خريجة هذا الترم 🎓</span>
+            </label>
+        </div>
+    </div>
+
+    <div id="exams-list"></div>
+
+    <button type="button" class="add-btn" onclick="addExamCard()">+ إضافة موعد اختبار آخر</button>
+
+    <button type="button" class="save-btn" onclick="generateICS()">احفظي جدولكِ واستقبلي رسائلنا في وقتها 🤍</button>
+
+    <p class="helper-note">
+        خطوة أخيرة: بعد حفظ الجدول، اختاري «إضافة الكل» إلى تقويمكِ لتصلكِ رسائلنا في وقتها قبل كل اختبار 🤍
+    </p>
+
+    <footer>
+        مشاركة الطالبه: رنده مطلق العتيبي
+    </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const SIGNATURE = "\n\nمشاركة الطالبه: رنده مطلق العتيبي";
+    const OWNER_LOG_URL = "ضعـي_رابط_Web_App_هنا";
+
+    // رسائل ما قبل الاختبارات مصنفة حسب موضع الاختبار في الجدول
+    const messagesBank = {
+        first: [
+            "بسم الله نبدأ أولى خطواتنا.. توكلي على الله، فأنتِ قدها وقدود، وما تعبتِ فيه طوال الفصل سيثمر اليوم نجاحاً يسرّ خاطركِ. بالتوفيق يا بطلة 🤍",
+            "أول اختبار هو مفتاح الانطلاقة.. خذي نفساً عميقاً، وابدئي بذكر الله، ثقتنا بكِ كبيرة وبأنكِ ستتجاوزين هذه البداية بكل تميز 🤍",
+            "صباح البدايات الجميلة، لا تجعلي رهبة أول اختبار تقلقك، فقد استعددت بعون الله، وبذلت ما يسره لك، فالك التوفيق 🤍"
+        ],
+        middle: [
+            "في منتصف الطريق.. تذكري أن كل صفحة ذاكرتِها وكل سهر تعبتِ فيه يقربكِ من حلمكِ. استمري بنفس الهمة، نحن فخورون بكِ 🤍",
+            "تجاوزتِ البداية بنجاح واليوم تكملين المسيرة.. هوني على نفسكِ، اقرئي الأسئلة بهدوء، وتوكلي على من لا يضيع أجر من أحسن عملاً 🤍",
+            "نحن معكِ في كل خطوة.. لا تلتفتي لما مضى وركزي في ورقة اليوم، أسأل الله أن يفتح عليكِ فتوح العارفين ويسهل لكِ كل صعب 🤍",
+            "كل اختبار يمضي هو إنجاز جديد يضاف لرصيدكِ.. ابتسمي وثقي بقدراتكِ، فأنتِ أقوى مما تتخيلين 🤍",
+            "خطوة تلو الأخرى وتقتربين من خط النهاية.. استعيني بالله ولا تعجزي، فلكل مجتهد نصيب وأنتِ تستحقين الأجمل 🤍"
+        ],
+        beforeLast: [
+            "لم يتبقَّ إلا القليل.. ها أنتِ تقفين على أعتاب النهاية، استجمعي ما تبقى من طاقتكِ واختميها بقوة كما بدأتِها 🤍",
+            "خطوة واحدة تفصلكِ عن آخر اختبار.. هانت يا بطلة، ما مضى هو الأصعب وما بقي سيمر بسلام وتوفيق بإذن الله 🤍",
+            "اقترب موعد الراحة والحصاد.. اجعلي هذا الاختبار دفعة معنوية جميلة تسبق ختام رحلتكِ، بالتوفيق يا رب 🤍"
+        ],
+        last: [
+            "وأخيراً وصلنا لخط النهاية.. الحمد لله على التمام، ادخلي آخر اختبار بابتسامة فخر بما أنجزتِه طوال هذه الأيام 🤍",
+            "ختامها مسك بإذن الله.. اليوم تطوين صفحة تعب وسهر لتبدئي إجازتكِ بكل فرح ورضى، أسأل الله لكِ تمام التوفيق 🤍",
+            "فخورون بكِ لأنكِ وصلتِ إلى هنا.. هذا هو الاختبار الأخير، استودعي الله إجاباتكِ وانطلقي نحو الراحة التي تستحقينها 🤍"
+        ],
+        afterLastNonGrad: [
+            "مباركٌ لكِ الوصول إلى نهاية هذا الترم.. أيامٌ من السعي انتهت، والآن جاء وقت الهدوء والراحة التي تستحقينها 🤍",
+            "طويتِ آخر صفحة في اختبارات هذا الترم.. خذي نفساً عميقاً، والآن لكِ أن تتركي الكتب وتفرحي بتمام سعيكِ 🤍",
+            "صار آخر اختبار وراء ظهركِ.. أغلقي باب القلق، وابدئي إجازتكِ بقلبٍ مطمئن وابتسامة تليق بتعبكِ 🤍",
+            "بعد كل تلك الساعات التي قضيتِها في الدراسة، وكل مرة قاومتِ فيها التعب وأكملتِ رغم انشغالكِ وقلقكِ.. جاء وقتكِ أخيرًا. استريحي، افرحي، وامنحي نفسكِ التقدير الذي تستحقه 💗🤍",
+            "لا مواعيد اختبارات تنتظرينها، ولا صفحات متبقية تقلقكِ.. انتهى هذا الترم بكل ما حمله من تحديات ولحظات صعبة. الحمد لله على الوصول، ونتمنى لكِ إجازة هادئة مليئة بالأيام الجميلة 🕊️💗",
+            "ربما لم يكن هذا الترم سهلًا، وربما مرّت عليكِ أيام تمنيتِ فيها لو أن كل شيء ينتهي سريعًا.. وها أنتِ الآن هنا، وقد تجاوزتِ كل ذلك. لا تنسي أن تفخري بنفسكِ، فقد وصلتِ رغم كل شيء 🤍🌷"
+        ],
+        afterLastGrad: [
+            "انتهت الاختبارات، وابتدأ لقب الخريجة يليق بكِ.. ما كان بالأمس حلماً وسهراً، أصبح اليوم حقيقة تُروى بفخر. مباركٌ لكِ طيّ هذه الصفحة وبداية أجمل لإنجازات تليق بكِ 🎓🤍",
+            "توقفت عقارب الاختبارات، وبدأ لقب خريجة 2026.. كل تعبٍ مضى صار خلفكِ الآن، ولم يبقَ إلا أن تفرحي بانتصاركِ وتستقبلي أيامكِ القادمة بقلبٍ مطمئن 🎓🤍",
+            "ها قد انتهى آخر اختبار، وصرتِ اليوم أفخم وأجمل خريجة.. فخورون بكل خطوة أوصلتكِ إلى هنا، مباركٌ لكِ الختام الجميل وبداية حياة جديدة تشبه طموحكِ 🎓🤍"
+        ]
+    };
+
+    let examCount = 0;
+
+    function addExamCard() {
+        examCount++;
+        const list = document.getElementById('exams-list');
+        const card = document.createElement('div');
+        card.className = 'exam-card';
+        card.innerHTML = `
+            <div class="card-header">
+                <span class="exam-badge">الاختبار ${examCount}</span>
+                ${examCount > 1 ? `<button type="button" class="remove-btn" onclick="removeCard(this)">حذف</button>` : ''}
+            </div>
+            <div class="form-group">
+                <label class="field-label">اسم المادة</label>
+                <input type="text" class="subject-input" placeholder="مثال: أمن المعلومات">
+            </div>
+            <div class="row-2">
+                <div class="form-group">
+                    <label class="field-label">تاريخ الاختبار</label>
+                    <input type="date" class="date-input">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">وقت الاختبار</label>
+                    <input type="time" class="time-input" value="08:00">
+                </div>
+            </div>
+        `;
+        list.appendChild(card);
+        updateBadges();
+    }
+
+    function removeCard(btn) {
+        btn.closest('.exam-card').remove();
+        updateBadges();
+    }
+
+    function updateBadges() {
+        const cards = document.querySelectorAll('.exam-card');
+        cards.forEach((card, index) => {
+            card.querySelector('.exam-badge').textContent = `الاختبار ${index + 1}`;
+        });
+        examCount = cards.length;
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function pickMessage(index, total, usedSet) {
+        let pool = [];
+        if (total === 1) {
+            pool = [...messagesBank.first, ...messagesBank.last];
+        } else if (index === 0) {
+            pool = messagesBank.first;
+        } else if (index === total - 1) {
+            pool = messagesBank.last;
+        } else if (total >= 4 && index === total - 2) {
+            pool = messagesBank.beforeLast;
+        } else {
+            pool = messagesBank.middle;
+        }
+
+        const available = pool.filter(m => !usedSet.has(m));
+        const finalPool = available.length > 0 ? available : pool;
+        const chosen = finalPool[Math.floor(Math.random() * finalPool.length)];
+        usedSet.add(chosen);
+        return chosen;
+    }
+
+    function pickAfterLastMessage(isGrad) {
+        const pool = isGrad ? messagesBank.afterLastGrad : messagesBank.afterLastNonGrad;
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function formatICSDate(dateObj) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${dateObj.getFullYear()}${pad(dateObj.getMonth() + 1)}${pad(dateObj.getDate())}T${pad(dateObj.getHours())}${pad(dateObj.getMinutes())}00`;
+    }
+
+    function escapeICS(text) {
+        return text
+            .replace(/\\/g, "\\\\")
+            .replace(/;/g, "\\;")
+            .replace(/,/g, "\\,")
+            .replace(/\n/g, "\\n");
+    }
+
+    function logUsageToOwner(isGrad, examsCount) {
+        if (!OWNER_LOG_URL || OWNER_LOG_URL === "ضعـي_رابط_Web_App_هنا") return;
+
+        fetch(OWNER_LOG_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                gradStatus: isGrad ? "خريجة هذا الترم" : "لا، أكمّل دراستي",
+                examsCount: examsCount
+            })
+        }).catch(() => {});
+    }
+
+    function generateICS() {
+        const cards = document.querySelectorAll('.exam-card');
+        const isGrad = document.querySelector('input[name="gradStatus"]:checked').value === 'yes';
+        const exams = [];
+
+        for (let i = 0; i < cards.length; i++) {
+            const subject = cards[i].querySelector('.subject-input').value.trim();
+            const dateVal = cards[i].querySelector('.date-input').value;
+            const timeVal = cards[i].querySelector('.time-input').value;
+
+            if (!subject || !dateVal || !timeVal) {
+                showToast(`لطفاً أكملي بيانات الاختبار رقم ${i + 1} أولاً 🤍`);
+                return;
+            }
+
+            const startDateTime = new Date(`${dateVal}T${timeVal}:00`);
+            const endDateTime = new Date(startDateTime.getTime() + 2 * 60 * 60 * 1000);
+
+            exams.push({
+                subject,
+                start: startDateTime,
+                end: endDateTime
+            });
+        }
+
+        // ترتيب الاختبارات زمنياً لضمان دقة تسلسل الرسائل (الأول، الوسط، قبل الأخير، الأخير)
+        exams.sort((a, b) => a.start - b.start);
+
+        // تسجيل استخدام عام (حالة التخرج وعدد الاختبارات) في جدول المالك
+        logUsageToOwner(isGrad, exams.length);
+
+        const usedMessages = new Set();
+        const nowStamp = formatICSDate(new Date());
+
+        let icsLines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Randa Exam Companion//AR",
+            "CALSCALE:GREGORIAN",
+            "METHOD:PUBLISH"
+        ];
+
+        exams.forEach((exam, idx) => {
+            const messageBody = pickMessage(idx, exams.length, usedMessages) + SIGNATURE;
+            const uid = `exam-${Date.now()}-${idx}@randa-companion`;
+
+            icsLines.push(
+                "BEGIN:VEVENT",
+                `UID:${uid}`,
+                `DTSTAMP:${nowStamp}`,
+                `DTSTART:${formatICSDate(exam.start)}`,
+                `DTEND:${formatICSDate(exam.end)}`,
+                `SUMMARY:${escapeICS("رسالة لكِ قبل اختبار " + exam.subject + " 🤍")}`,
+                `DESCRIPTION:${escapeICS(messageBody)}`,
+                "BEGIN:VALARM",
+                "ACTION:DISPLAY",
+                `DESCRIPTION:${escapeICS(messageBody)}`,
+                "TRIGGER:-PT10M",
+                "END:VALARM",
+                "END:VEVENT"
+            );
+        });
+
+        // حدث ما بعد آخر اختبار: يبدأ بعد بداية موعد الاختبار الأخير بساعتين
+        const lastExam = exams[exams.length - 1];
+        const afterLastStart = new Date(lastExam.start.getTime() + 2 * 60 * 60 * 1000);
+        const afterLastEnd = new Date(afterLastStart.getTime() + 30 * 60 * 1000);
+        const afterLastBody = pickAfterLastMessage(isGrad) + SIGNATURE;
+        const afterLastSummary = isGrad
+            ? "رسالة لكِ بعد ختام رحلتكِ 🎓🤍"
+            : "رسالة لكِ بعد آخر اختبار 🤍";
+
+        icsLines.push(
+            "BEGIN:VEVENT",
+            `UID:after-last-${Date.now()}@randa-companion`,
+            `DTSTAMP:${nowStamp}`,
+            `DTSTART:${formatICSDate(afterLastStart)}`,
+            `DTEND:${formatICSDate(afterLastEnd)}`,
+            `SUMMARY:${escapeICS(afterLastSummary)}`,
+            `DESCRIPTION:${escapeICS(afterLastBody)}`,
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:${escapeICS(afterLastBody)}`,
+            "TRIGGER:PT0S",
+            "END:VALARM",
+            "END:VEVENT"
+        );
+
+        icsLines.push("END:VCALENDAR");
+
+        const icsContent = icsLines.join("\r\n");
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "جدول_اختباراتي_ورسائلنا.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast("تم تجهيز الجدول! اختاري «إضافة الكل» إلى تقويمكِ 🤍");
+    }
+
+    // إضافة بطاقة اختبار أولى عند فتح الصفحة
+    addExamCard();
+</script>
+
+</body>
+</html>
