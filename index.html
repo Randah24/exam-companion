@@ -513,7 +513,8 @@
         ];
 
         exams.forEach((exam, idx) => {
-            const messageBody = pickMessage(idx, exams.length, usedMessages) + SIGNATURE;
+            const chosenMessage = pickMessage(idx, exams.length, usedMessages);
+            const messageBody = chosenMessage + SIGNATURE;
             const uid = `exam-${Date.now()}-${idx}@randa-companion`;
 
             icsLines.push(
@@ -522,7 +523,7 @@
                 `DTSTAMP:${nowStamp}`,
                 `DTSTART:${formatICSDate(exam.start)}`,
                 `DTEND:${formatICSDate(exam.end)}`,
-                `SUMMARY:${escapeICS("رسالة لكِ قبل اختبار " + exam.subject + " 🤍")}`,
+                `SUMMARY:${escapeICS(chosenMessage)}`,
                 `DESCRIPTION:${escapeICS(messageBody)}`,
                 "BEGIN:VALARM",
                 "ACTION:DISPLAY",
@@ -537,11 +538,9 @@
         const lastExam = exams[exams.length - 1];
         const afterLastStart = new Date(lastExam.start.getTime() + 2 * 60 * 60 * 1000);
         const afterLastEnd = new Date(afterLastStart.getTime() + 30 * 60 * 1000);
-        const afterLastBody = pickAfterLastMessage(isGrad) + SIGNATURE;
-        const afterLastSummary = isGrad
-            ? "رسالة لكِ بعد ختام رحلتكِ 🎓🤍"
-            : "رسالة لكِ بعد آخر اختبار 🤍";
-
+        const chosenAfterLast = pickAfterLastMessage(isGrad);
+        const afterLastBody = chosenAfterLast + SIGNATURE;
+        const afterLastSummary = chosenAfterLast;
         icsLines.push(
             "BEGIN:VEVENT",
             `UID:after-last-${Date.now()}@randa-companion`,
